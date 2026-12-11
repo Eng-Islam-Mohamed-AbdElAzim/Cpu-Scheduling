@@ -1,0 +1,8 @@
+How to compile
+    make
+
+How to run
+    ./lab6 < input.txt
+
+The program reads from the keyboard if you do not give it a file.
+Right now only policy 1 (FCFS) is done.
