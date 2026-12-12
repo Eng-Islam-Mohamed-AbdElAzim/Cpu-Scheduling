@@ -5,6 +5,7 @@
 #include <vector>
 #include <iomanip>
 #include "Ziad.h"
+#include "Islam.h"
 using namespace std;
 
 int main() {
@@ -46,10 +47,18 @@ int main() {
     bool showTrace = (mode == "trace");
 
     for (int i = 0; i < (int)policies.size(); i++) {
-        if (policies[i].id == 1) {
+        switch (policies[i].id) {
+        case 1:
             FCFS(processes, lastInstant, showTrace);
-        } else {
+            break;
+
+        case 3:
+            SPN(processes, lastInstant, showTrace);
+            break;
+
+        default:
             cout << policyName(policies[i]) << "\n(not written yet)\n\n";
+            break;
         }
     }
 
