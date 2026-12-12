@@ -56,6 +56,10 @@ int main() {
             SPN(processes, lastInstant, showTrace);
             break;
 
+        case 5:
+            HRRN(processes, lastInstant, showTrace);
+            break;
+
         default:
             cout << policyName(policies[i]) << "\n(not written yet)\n\n";
             break;
