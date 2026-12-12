@@ -1,3 +1,4 @@
+#pragma once
 #include "functions.h"
 
 void FCFS(vector<Process> p, int lastInstant, bool showTrace) {
