@@ -1,5 +1,5 @@
 all:
-	g++ -o lab6 main.cpp Ziad.h functions.h
+	g++ -o lab6 main.cpp
 
 clean:
 	rm -f lab6
