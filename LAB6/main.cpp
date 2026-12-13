@@ -22,7 +22,7 @@ int main() {
     cin >> n;
 
     vector<Process> processes;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) { 
         string line;
         cin >> line;             // example: A,0,3
 
@@ -43,7 +43,9 @@ int main() {
         processes.push_back(proc);
     }
 
+
     vector<Policy> policies = readPolicies(policyLine);
+    
     bool showTrace = (mode == "trace");
 
     for (int i = 0; i < (int)policies.size(); i++) {
@@ -52,8 +54,16 @@ int main() {
             FCFS(processes, lastInstant, showTrace);
             break;
 
+        case 2:
+            RR(processes, lastInstant, showTrace, policies[i].quantum);
+            break;
+
         case 3:
             SPN(processes, lastInstant, showTrace);
+            break;
+
+        case 4:
+            SRT(processes, lastInstant, showTrace);
             break;
 
         case 5:
@@ -62,6 +72,11 @@ int main() {
         case 6:
             FB1(processes, lastInstant, showTrace);
             break;
+
+        case 8:
+            Aging(processes, lastInstant, showTrace, policies[i].quantum);
+            break;
+            
 
         default:
             cout << policyName(policies[i]) << "\n(not written yet)\n\n";
