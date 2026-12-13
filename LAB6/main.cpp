@@ -71,7 +71,7 @@ int main() {
             break;
 
         case 8:
-            Aging(processes, lastInstant, showTrace);
+            Aging(processes, lastInstant, showTrace, policies[i].quantum);
             break;
             
 

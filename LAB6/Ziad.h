@@ -2,6 +2,7 @@
 
 #include "functions.h"
 #include <queue>
+#include <deque>
 
 void FCFS(vector<Process> p, int lastInstant, bool showTrace) {
     int n = p.size();
@@ -54,7 +55,6 @@ void FCFS(vector<Process> p, int lastInstant, bool showTrace) {
     if (showTrace) printTrace("FCFS", p, row, lastInstant);
     else printStats("FCFS", p);
 }
-
 
 
 
@@ -128,16 +128,180 @@ void RR(vector<Process> p, int lastInstant, bool showTrace, int quantum) {
 }
 
 
+
 void SRT(vector<Process> p, int lastInstant, bool showTrace) {
 
+    int n = p.size();
+    vector<string> row(n, string(lastInstant, ' '));
+    int cpu = -1;
+    int time = 0;
 
+    while (time < lastInstant){
+
+        if (cpu == -1){
+        int best = -1;
+
+        for (int i = 0; i < n; i++){
+
+            if (p[i].arrival <= time && p[i].remaining > 0){
+
+                if (best == -1 || p[i].remaining < p[best].remaining || 
+                    (p[i].remaining == p[best].remaining && p[i].order < p[best].order)){
+
+                    best = i;
+                }
+            }
+        }
+
+        cpu = best;
+        }
+        if (cpu == -1){
+            time++;
+            continue;
+        }
+
+        for (int i = 0; i < n; i++){
+
+            if (p[i].arrival > time || p[i].remaining <= 0) 
+            continue;
+
+            if (i == cpu) 
+            row[i][time] = '*';
+
+            else 
+            row[i][time] = '.';
+        }
+
+        p[cpu].remaining--;
+        time++;
+
+        if (p[cpu].remaining == 0){
+
+            p[cpu].finish = time;
+            cpu = -1;
+        }
+
+
+        for (int i = 0; i < n; i++){
+
+            if (p[i].arrival <= time && p[i].remaining > 0){
+
+                if (cpu == -1 || p[i].remaining < p[cpu].remaining || (p[i].remaining == p[cpu].remaining && p[i].order < p[cpu].order))
+                {
+                    cpu = i;
+                }
+            }
+        }
+    }
+
+     if (showTrace) 
+        printTrace("SRT", p, row, lastInstant);
+    else 
+        printStats("SRT", p);
 
 }
 
 
 
-void Aging(vector<Process> p, int lastInstant, bool showTrace) {
+void Aging(vector<Process> p, int lastInstant, bool showTrace, int quantum) {
+
+    int n = p.size();
+
+    vector<string> row(n, string(lastInstant, ' '));
+
+    int cpu = -1;
+    int time = 0;
+    int CQuantum = quantum;
+
+    vector<bool> added(n, false);
+    vector<int> per(n, 0);
+    vector<int> initialPer(n, 0);
+    deque<int> ready;
 
 
+    for (int i = 0; i < n; i++) {
+        per[i] = p[i].service;
+        initialPer[i] = per[i];
+    }
 
+    int best = -1;
+    bool exist = false;
+
+    while (time < lastInstant) {
+
+        for (int i = 0; i < n; i++) {
+            if (!added[i] && p[i].arrival <= time) {
+                ready.push_back(i);
+                added[i] = true;
+            }
+        }
+
+        if (!exist) {
+            for (int i = 0; i < n; i++) {
+                if (p[i].arrival <= time) {
+                    exist = true;
+                    best = i;
+                }
+            }
+
+            if (!exist) {
+                time++;
+                continue;
+            }
+        }
+
+        if (cpu != -1)
+            per[cpu] = initialPer[cpu];
+
+
+        for (int i : ready) {
+            per[i]++;
+        }
+
+        if (cpu != -1) {
+            ready.push_back(cpu);
+        }
+        best = -1;
+
+        for (int i : ready) {
+            if (best == -1 || per[i] > per[best]) {
+                best = i;
+            }
+        }
+
+        if (best == -1) {
+            cpu = -1;
+            time++;
+            continue;
+        }
+
+        for (auto it = ready.begin(); it != ready.end(); ++it) {
+            if (*it == best) {
+                ready.erase(it);
+                break;
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            if (p[i].arrival > time)
+                continue;
+
+            if (i == best)
+                row[i][time] = '*';
+            else
+                row[i][time] = '.';
+        }
+
+        cpu = best;
+        time++;
+    }
+
+    if (showTrace)
+        printTrace("Aging", p, row, lastInstant);
+    else
+        printStats("Aging", p);
 }
+
+
+
+        
