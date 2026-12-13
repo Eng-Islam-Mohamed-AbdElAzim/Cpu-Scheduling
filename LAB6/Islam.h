@@ -1,5 +1,6 @@
 #pragma once
 #include "functions.h"
+#include <queue>
 
 
 
@@ -121,3 +122,63 @@ void HRRN(vector<Process> p, int lastInstant, bool showTrace){
     else printStats("HRRN", p);
      
 }
+
+void FB1(vector<Process> p, int lastInstant, bool showTrace){
+
+     int n = p.size();
+    vector<queue<int>> queues(lastInstant + 1);
+    vector<string> row(n, string(lastInstant, ' '));
+    int cpu = -1;
+    int time = 0;
+    vector<int> level(n, 0);
+    while (time < lastInstant){
+        cpu = -1;
+        for (int i = 0; i < n; i++){
+            if (p[i].arrival == time  && p[i].remaining > 0){
+                queues[0].push(i);
+            }
+        }
+        for (int i = 0; i < queues.size(); i++){
+
+            if (!queues[i].empty()){
+
+                cpu = queues[i].front();
+                queues[i].pop();
+                level[cpu]=i;
+                break;
+
+            }
+        }
+        if (cpu == -1){
+            time++;
+            continue;
+        }
+        for (int i = 0; i < n; i++){
+
+            if (p[i].arrival > time || p[i].remaining <= 0) 
+            continue;
+
+            if (i == cpu) 
+            row[i][time] = '*';
+
+            else 
+            row[i][time] = '.';
+        }
+
+        p[cpu].remaining--;
+        time++;
+
+        if (p[cpu].remaining == 0){
+
+            p[cpu].finish = time;
+            cpu = -1;
+        }
+        else{
+            level[cpu]++;
+            queues[level[cpu]].push(cpu);
+        }
+    }
+     if (showTrace) printTrace("FB1", p, row, lastInstant);
+    else printStats("FB1", p);
+        
+    }
