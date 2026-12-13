@@ -1,6 +1,7 @@
 #pragma once
 #include "functions.h"
 #include <queue>
+#include <cmath>
 
 
 
@@ -178,7 +179,102 @@ void FB1(vector<Process> p, int lastInstant, bool showTrace){
             queues[level[cpu]].push(cpu);
         }
     }
-     if (showTrace) printTrace("FB1", p, row, lastInstant);
-    else printStats("FB1", p);
+     if (showTrace) printTrace("FB-1", p, row, lastInstant);
+    else printStats("FB-1", p);
         
     }
+
+    void FB2i(vector<Process> p, int lastInstant, bool showTrace) {
+
+    int n = p.size();
+    vector<queue<int>> queues(lastInstant + 1);
+    vector<string> row(n, string(lastInstant, ' '));
+    int cpu = -1;
+    int time = 0;
+    vector<int> level(n, 0);
+    vector<bool> added(n, false);
+
+    while (time < lastInstant) {
+
+        for (int i = 0; i < n; i++) {
+            if (p[i].arrival == time && !added[i]) {
+                queues[0].push(i);
+                added[i] = true;
+            }
+        }
+
+        cpu = -1;
+
+        for (int i = 0; i < queues.size(); i++) {
+            if (!queues[i].empty()) {
+                cpu = queues[i].front();
+                queues[i].pop();
+                break;
+            }
+        }
+
+        if (cpu == -1) {
+            time++;
+            continue;
+        }
+
+        int currentLevel = level[cpu];
+        int quantum = pow(2, currentLevel);
+        bool interrupted = false;
+
+        for (int i = 0; i < quantum && time < lastInstant; i++) {
+
+            for (int j = 0; j < n; j++) {
+                if (p[j].arrival > time || p[j].remaining <= 0)
+                    continue;
+
+                if (j == cpu)
+                    row[j][time] = '*';
+                else
+                    row[j][time] = '.';
+            }
+
+            p[cpu].remaining--;
+            time++;
+
+            for (int j = 0; j < n; j++) {
+                if (p[j].arrival == time && !added[j]) {
+                    queues[0].push(j);
+                    added[j] = true;
+                }
+            }
+
+            if (p[cpu].remaining == 0)
+                break;
+
+           
+            for (int j = 0; j < currentLevel; j++) {
+                if (!queues[j].empty()) {
+                    interrupted = true;
+                    break;
+                }
+            }
+
+            if (interrupted)
+                break;
+        }
+
+        if (p[cpu].remaining == 0) {
+            p[cpu].finish = time;
+        }
+        else if (interrupted) {
+            
+            queues[currentLevel].push(cpu);
+        }
+        else {
+            
+            level[cpu]++;
+            queues[level[cpu]].push(cpu);
+        }
+    }
+
+    if (showTrace)
+        printTrace("FB-2i", p, row, lastInstant);
+    else
+        printStats("FB-2i", p);
+}
