@@ -62,7 +62,10 @@ int main() {
         case 6:
             FB1(processes, lastInstant, showTrace);
             break;
-
+        case 7:
+            FB2i(processes, lastInstant, showTrace);
+            break;
+            
         default:
             cout << policyName(policies[i]) << "\n(not written yet)\n\n";
             break;
