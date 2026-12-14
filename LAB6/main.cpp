@@ -72,6 +72,10 @@ int main() {
         case 6:
             FB1(processes, lastInstant, showTrace);
             break;
+        case 7:
+            FB2i(processes, lastInstant, showTrace);
+            break;
+            
 
         case 8:
             Aging(processes, lastInstant, showTrace, policies[i].quantum);
