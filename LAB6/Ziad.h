@@ -121,10 +121,10 @@ void RR(vector<Process> p, int lastInstant, bool showTrace, int quantum) {
         }
 
     }
-    if (showTrace)
-        printTrace("RR", p, row, lastInstant);
-    else 
-        printStats("RR", p);
+        if (showTrace)
+            printTrace("RR-" + to_string(quantum), p, row, lastInstant);
+        else
+            printStats("RR-" + to_string(quantum), p);
 }
 
 
