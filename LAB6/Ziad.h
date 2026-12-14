@@ -16,7 +16,7 @@ void FCFS(vector<Process> p, int lastInstant, bool showTrace) {
         if (cpu == -1) {
             int best = -1;
             for (int i = 0; i < n; i++) {
-                //no process arrived
+              
                 if (p[i].remaining <= 0 || p[i].arrival > time) continue;
                 if (best == -1 || p[i].arrival < p[best].arrival ||
                     (p[i].arrival == p[best].arrival && p[i].order < p[best].order)) {
@@ -26,32 +26,32 @@ void FCFS(vector<Process> p, int lastInstant, bool showTrace) {
             cpu = best;
         }
 
-        //no process arrived
+        
         if (cpu == -1) {
             time++;
             continue;
         }
 
         for (int i = 0; i < n; i++) {
-            //no process arrived or process finished
+           
             if (p[i].arrival > time || p[i].remaining <= 0) continue;
-            //process is running
+            
             if (i == cpu) row[i][time] = '*';
-            //process is waiting
+            
             else row[i][time] = '.';
         }
 
-        //process is running
+        
         p[cpu].remaining--;
         time++;
 
-        //process finished
+      
         if (p[cpu].remaining == 0) {
             p[cpu].finish = time;
             cpu = -1;
         }
     }
-    //print trace or stats
+    
     if (showTrace) printTrace("FCFS", p, row, lastInstant);
     else printStats("FCFS", p);
 }
@@ -104,7 +104,7 @@ void RR(vector<Process> p, int lastInstant, bool showTrace, int quantum) {
 
 
         if (CQuantum == 0 && p[cpu].remaining > 0) {
-            //we inserted the new arrived to the queue
+            
             for (int i = 0; i < n; i++) {
                 if (!added[i] && p[i].arrival <= time && p[i].remaining > 0) {
                     PROC.push(i);

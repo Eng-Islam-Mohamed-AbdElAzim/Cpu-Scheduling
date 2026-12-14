@@ -10,10 +10,10 @@ using namespace std;
 
 int main() {
     string mode;
-    cin >> mode;                 // "trace" or "stats"
+    cin >> mode;               
 
     string policyLine;
-    cin >> policyLine;           // example: 1,2-4,3
+    cin >> policyLine;           
 
     int lastInstant;
     cin >> lastInstant;
@@ -24,7 +24,7 @@ int main() {
     vector<Process> processes;
     for (int i = 0; i < n; i++) { 
         string line;
-        cin >> line;             // example: A,0,3
+        cin >> line;             
 
         Process proc;
         proc.name = line[0];
@@ -33,7 +33,7 @@ int main() {
 
         stringstream ss(line);
         string part;
-        getline(ss, part, ',');          // name
+        getline(ss, part, ',');        
         getline(ss, part, ',');
         proc.arrival = stoi(part);
         getline(ss, part, ',');

@@ -7,23 +7,23 @@
 using namespace std;
 
 
-// One process from the input file.
+
 struct Process {
     char name;
     int arrival;
-    int service;    // for policies 1-7 this is service time
+    int service;   
     int remaining;
-    int finish;     // time when the process is done, -1 if not finished
-    int order;      // position in the input, used when two processes arrive together
+    int finish;    
+    int order;      
 };
 
-// One policy from line 2, for example "1" or "2-4".
+
 struct Policy {
     int id;
-    int quantum;    // -1 when the policy has no quantum
+    int quantum;    
 };
 
-// Split "1,2-4,3" into separate policies.
+
 vector<Policy> readPolicies(string line) {
     vector<Policy> list;
     stringstream ss(line);
@@ -57,7 +57,7 @@ string policyName(Policy pol) {
     return "Unknown";
 }
 
-// Trace chart, same shape as 01a-output.txt.
+
 void printTrace(string name, vector<Process> p, vector<string> row, int lastInstant) {
     cout << left << setw(6) << name;
     for (int t = 0; t <= lastInstant; t++) {
@@ -78,7 +78,7 @@ void printTrace(string name, vector<Process> p, vector<string> row, int lastInst
     cout << line << "\n\n";
 }
 
-// Stats table, same shape as 01b-output.txt.
+
 void printStats(string name, vector<Process> p) {
     int n = p.size();
     cout << name << "\n";
